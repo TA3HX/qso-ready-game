@@ -335,3 +335,12 @@ Kurallar: AUDIT/PROTOKOL.md · Tasarım notları: AUDIT/TASARIM-NOTLARI.md
 - Sınır: tuner ile bölücü aynı hatta birlikte hesaplanmıyor.
 - Test: `AUDIT/tests/20261231T001549Z.txt` → hata yok (günlük görev 8/8). Aynı kayıtta t7, t10 ve t11'in bazı adımlarında kablo takılmamış: makine yüklüyken tıklama kaçmış. Üçü tek başına yeniden koşuldu, bütün adımlar tamam (t11'in telefon bölümünün son satırı süre sınırına takıldı).
 - Açık: test-all.sh bu bölümlerde yalnız `errs` satırına bakıyor, görevin kazanılmadığını hata saymıyor.
+
+## Yakın uçlar ve düğmeler, tuner + bölücü, tamamlanma şartı (sürüm 48)
+- Düzeltme kaydı: sürüm 39'dan (`20261210T232328Z.txt`) sürüm 46'ya kadarki koşularda "günlük görev 8/8" yazılmıştı, ama sekiz günün yalnız beşi çözülmüştü; sürüm 47'de altısı. Sayaç testin sonuna gelinmesini sayıyordu, bulmacanın çözülmesini değil.
+- Neden: masaüstünde güç kaynağının + ve − terminallerindeki kablo uçlarının tutma alanları üst üste biniyordu, − terminalindeki uç tutulunca öbürü geliyordu. IC-705'in Ön yüz görünümünde ANT soketindeki koaks ucu güç düğmesinin dokunma alanını kapatıyordu. Oyunu oynayanları da etkileyen bir kusurdu.
+- Düzeltme: dokunulan yerde birden çok kablo ucu ya da düğme varsa merkezi en yakın olan seçiliyor.
+- Tuner ile duplexer/triplexer aynı hatta birlikte hesaplanıyor: tuner telsiz ile bölücü ya da bölücü ile anten arasında olabilir; TUNE, SWR, dinleme ve arka plan sesi buna göre.
+- Test: yeni p6/tgrab.js (4 telsiz, 3 görünüm, 2 ekran genişliği, 618 uç ve düğme; v47 derlemesinde kalıyor). p6/tfree.js'e tuner + bölücü için üç durum eklendi. test-all.sh artık 1–12. görevlerin ve sekiz günlük bulmacanın tamamlandığını arıyor; sürüm 47'nin kaydı bu şartla kalıyor. Eski testlerde sürüklerken kendiliğinden kaydırma kapatıldı (yüklü makinede hedefi kaydırıyordu); ekran kenarında kaydırma bu yüzden otomatik sınanmıyor.
+- ShackVault: oyundaki 69 kayıtta yapı denetimi (soket kodları, eş konnektörler, konumlar, bant aralıkları, akım ve güç tutarlılığı) sorun bulmadı. 218 değer `verified: false`; çoğu panel konumu. Değerler kaynaklarla karşılaştırılmadı, katalog değişmedi.
+- Test: `AUDIT/tests/20261231T074214Z.txt` → hata yok (1–12. görevler tamam, günlük görev 8/8 çözüldü).

@@ -35,5 +35,11 @@ await run('mux tune',sb,{acc:'mx62',ants:two,band:'20m',links:[['jpp','ic7300.an
 await run('mux wrong',sb,{acc:'mx62',ants:two,band:'20m',links:[['jpp','ic7300.ant',HI],['feed','mx62.ant','cpvu8.feed']]},tune,/geçir|MHz/);
 await run('split tx',sb,{acc:'mx62',ants:two,band:'20m',links:[['jpp','ic7300.ant','mx62.ant'],['feed',LO,'cpvu8.feed'],['feed2',HI,'gp9.feed']]},tx,/CP-VU8.*SWR 1,4/);
 await run('mux idle',sb,{acc:'mx62',ants:two,band:'20m',links:[['feed','ic7300.ant','cpvu8.feed']]},tx,/doğrudan antene/);
+const TL=[['jpp','ic7300.ant',LO],['jpp2','mx62.ant','atu.trx'],['feed','atu.ant','wire.feed']];
+const sbT=eval('(o=>{const sb0='+sb.toString()+';const r=sb0(o);r.save.sb.place.tun="atu";return r})');
+const tuneTx=async(tap,msg)=>{await tap('[data-act="tx:ic7300"]');const a=await msg();await tap('[data-act="atu:atu"]');const c=await msg();await tap('[data-act="tx:ic7300"]');return a.slice(0,40)+' | '+c.slice(0,60)+' | '+await msg()};
+await run('tun+mux',sbT,{acc:'mx62',ants:{ant:'wire'},band:'20m',links:TL},tuneTx,/SWR 5,5.*SWR 1,2/);
+await run('mux+tun',sbT,{acc:'mx62',ants:{ant:'wire'},band:'20m',links:[['jpp','ic7300.ant','atu.trx'],['jpp2','atu.ant',LO],['feed','mx62.ant','wire.feed']]},tuneTx,/SWR 1,2/);
+await run('tun rev',sbT,{acc:'mx62',ants:{ant:'wire'},band:'20m',links:[['jpp','ic7300.ant',LO],['jpp2','mx62.ant','atu.ant'],['feed','atu.trx','wire.feed']]},async(tap,msg)=>{await tap('[data-act="atu:atu"]');return msg()},/ters/i);
 await run('no cable',sb,{acc:null,ants:two,band:'20m',links:[]},tx,/Yayın yok/);
 await b.close()})().catch(e=>{console.log('ERR',e.message);process.exit(1)});

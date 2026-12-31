@@ -101,17 +101,25 @@ s46(){ echo "## p5/gpng.js (günlük kart: PNG kaydet, sahte downloads ile)"; (c
 }
 s47(){ echo "## p6/tfree.js (serbest kurulum: ikinci anten, dağıtıcı üzerinden yayın ve Tune, dağıtıcıyla iki anten; yanmış telsiz çıkınca mesaj)"; (cd "$R/p6" && NODE_OPTIONS= timeout 240 node tfree.js 2>&1 | grep -E "errs|ERR")
 }
-s48(){ echo "## p5/g.js (günlük, nadir arızalı günler dahil, bölüm 1/2)"; (cd "$R/p5" && timeout 400 node g2.js 2026-12-05,2027-01-27,2027-01-04,2026-12-07 2>&1 | grep -E "^20|  end|errs|faults seen")
+s48(){ echo "## p6/tgrab.js (yakın kablo uçları ve düğmeler: her biri kendi merkezinden tutulur; 4 telsiz, 3 görünüm, 2 ekran)"; (cd "$R/p6" && NODE_OPTIONS= timeout 200 node tgrab.js 2>&1 | grep -E "errs|ERR")
 }
-s49(){ echo "## p5/g.js (günlük, nadir arızalı günler dahil, bölüm 2/2)"; (cd "$R/p5" && timeout 400 node g2.js 2027-01-08,2026-12-09,2026-12-10,2026-12-11 2>&1 | grep -E "^20|  end|errs|faults seen")
+s49(){ echo "## p5/g.js (günlük, nadir arızalı günler dahil, bölüm 1/2)"; (cd "$R/p5" && timeout 400 node g2.js 2026-12-05,2027-01-27,2027-01-04,2026-12-07 2>&1 | grep -E "^20|  end|errs|faults seen")
 }
-N=49
+s50(){ echo "## p5/g.js (günlük, nadir arızalı günler dahil, bölüm 2/2)"; (cd "$R/p5" && timeout 400 node g2.js 2027-01-08,2026-12-09,2026-12-10,2026-12-11 2>&1 | grep -E "^20|  end|errs|faults seen")
+}
+N=50
 for n in $(seq -w 1 $N); do while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n; done; "s$n" > "$W/$n" 2>&1 & done; wait
 { echo "# $T  $1"; echo "## build"; cat "$W/build"
   echo "## sha256 qso-ready.html"; sha256sum "$R/qsoready/qso-ready.html"
   echo "## sha256 docs/index.html (yayınlanan sayfa)"; sha256sum "$R/docs/index.html"
   for n in $(seq -w 1 $N); do cat "$W/$n"; done
-} > "$O" 2>&1; echo "$O"; grep -cE "errs \[\]" "$O" | sed 's/^/temiz errs satırı: /'; G=$(awk '/^## p5\/g.js/{f=1;next} f' "$O"); N=$(echo "$G" | grep -c "^  end"); D=$(echo "$G" | grep -cE "^20[0-9]{2}-"); echo "günlük görev: $N/$D gün bitti"
+} > "$O" 2>&1; echo "$O"; grep -cE "errs \[\]" "$O" | sed 's/^/temiz errs satırı: /'; G=$(awk '/^## p5\/g.js/{f=1;next} f' "$O"); N=$(echo "$G" | grep -c "^  end"); D=$(echo "$G" | grep -cE "^20[0-9]{2}-"); echo "günlük görev: $(echo "$G" | grep -cE "^  end .*\"d+\"\]")/$D gün çözüldü"
+# v48: a mission walk-through that ends without the mission done is a failure (lost clicks and stuck puzzles used to pass)
+EKS=""; need(){ local c; c=$(grep -cE "$2" "$O"); [ "$c" -ge "$1" ] || EKS="$EKS\n  $3: $c/$1"; }
+D1='"d+"\]'
+need 5 "^[dm] m[123] win .*$D1" "görev 1-3"; need 2 "^[dm] tune ok .*$D1" "görev 4"; need 2 "^(ic705|ft891) tune .*$D1" "görev 5"; need 2 "^(tr|en) re-test .*$D1" "görev 6"
+need 1 "^dup tx v71 70 .*$D1" "görev 7"; need 2 "^net(7610|705) remote .*$D1" "görev 8"; need 2 "^t9. tx tuned .*$D1" "görev 9"; need 2 "^[dm] tx 2m .*$D1" "görev 10"
+need 2 "^[dm] tx 70cm .*\"d{9}\"\]" "görev 11"; need 2 "^[dm] tx 7300 pos 2 .*$D1" "görev 12"; need 8 "^  end .*$D1" "günlük görev"
 BOS=$(awk '/^## /{if(h!=""&&h!~/build|sha256|chk|tcat|gpng|g\.js/&&c==0)print h;h=$0;c=0;next}/errs/{c++}END{if(h!=""&&h!~/build|sha256|chk|tcat|gpng|g\.js/&&c==0)print h}' "$O")
-V=$(if [ "$N" != "$D" ] || [ "$D" != 8 ] || [ "$(grep -c "faults seen" "$O")" != 2 ]; then echo "HATA VAR (g2.js yarım kaldı)"; elif [ -n "$BOS" ]; then echo "HATA VAR (errs satırı olmayan bölüm, test çökmüş olabilir):"; echo "$BOS"; elif grep -E "errs \[.+\]|errs [0-9]+ \[|CONSOLE|PAGEERR [A-Za-z]|Error" "$O"; then echo "HATA VAR"; else echo "hata yok"; fi)
+V=$(if [ "$N" != "$D" ] || [ "$D" != 8 ] || [ "$(grep -c "faults seen" "$O")" != 2 ]; then echo "HATA VAR (g2.js yarım kaldı)"; elif [ -n "$EKS" ]; then echo "HATA VAR (tamamlanmayan görev, olan/gereken):"; echo -e "$EKS"; elif [ -n "$BOS" ]; then echo "HATA VAR (errs satırı olmayan bölüm, test çökmüş olabilir):"; echo "$BOS"; elif grep -E "errs \[.+\]|errs [0-9]+ \[|CONSOLE|PAGEERR [A-Za-z]|Error" "$O"; then echo "HATA VAR"; else echo "hata yok"; fi)
 echo "$V"; { echo "## sonuç"; echo "$V"; } >> "$O"

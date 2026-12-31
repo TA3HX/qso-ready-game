@@ -12,7 +12,11 @@ function hit(cx,cy,src){const el=document.elementFromPoint(cx,cy);if(el&&el.clos
  if(src.startsWith('item:')&&IT[src.slice(5)].kind==='cable')return'scene';
  for(const k in G.slots)if(inR(G.slots[k]))return'slot:'+k;return null}
 function holdDone(a){HT=0;ringOff();held=true;act(a,true);settle();render()}
-document.addEventListener('pointerdown',e=>{if(e.button>0)return;const el=e.target.closest('[data-drag],[data-act],[data-tgt]');if(!el)return;P0={el,x:e.clientX,y:e.clientY};held=false;
+// v48: plugged ends have wide grab circles that overlap each other and the keys beside them; the end or key whose centre is nearest wins
+function nearest(el,x,y){if(!el.matches('#scene [data-drag^="end:"]'))return el;let best=el,bd=1e9;
+ document.querySelectorAll('#scene [data-drag^="end:"],#scene [data-act]').forEach(g=>{if(g.closest('[pointer-events="none"]'))return;const r=(g.querySelector('circle,rect')||g).getBoundingClientRect();
+  if(x<r.left||x>r.right||y<r.top||y>r.bottom)return;const d=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);if(d<=bd){bd=d;best=g}});return best}
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const el0=e.target.closest('[data-drag],[data-act],[data-tgt]'),el=el0&&nearest(el0,e.clientX,e.clientY);if(!el)return;P0={el,x:e.clientX,y:e.clientY};held=false;
  const a=el.getAttribute('data-act');if(a&&holdable(a)){HT=setTimeout(()=>holdDone(a),holdS(a)*1000);ringOn(el,holdS(a))}
  if(el.hasAttribute('data-drag'))e.preventDefault()});
 document.addEventListener('pointermove',e=>{if(!P0)return;const src=P0.el.dataset&&P0.el.dataset.drag;if(!src)return;
