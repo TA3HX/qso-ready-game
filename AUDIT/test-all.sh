@@ -103,11 +103,13 @@ s47(){ echo "## p6/tfree.js (serbest kurulum: ikinci anten, dağıtıcı üzerin
 }
 s48(){ echo "## p6/tgrab.js (yakın kablo uçları ve düğmeler: her biri kendi merkezinden tutulur; 4 telsiz, 3 görünüm, 2 ekran)"; (cd "$R/p6" && NODE_OPTIONS= timeout 200 node tgrab.js 2>&1 | grep -E "errs|ERR")
 }
-s49(){ echo "## p5/g.js (günlük, nadir arızalı günler dahil, bölüm 1/2)"; (cd "$R/p5" && timeout 400 node g2.js 2026-12-05,2027-01-27,2027-01-04,2026-12-07 2>&1 | grep -E "^20|  end|errs|faults seen")
+s49(){ echo "## p6/tval.js (kılavuzlardan düzeltilen değerler: menüler, eski kayıtlar, güç tuşu, metinler)"; (cd "$R/p6" && NODE_OPTIONS= timeout 100 node tval.js 2>&1 | grep -E "errs|ERR|BAD")
 }
-s50(){ echo "## p5/g.js (günlük, nadir arızalı günler dahil, bölüm 2/2)"; (cd "$R/p5" && timeout 400 node g2.js 2027-01-08,2026-12-09,2026-12-10,2026-12-11 2>&1 | grep -E "^20|  end|errs|faults seen")
+s50(){ echo "## p5/g.js (günlük, nadir arızalı günler dahil, bölüm 1/2)"; (cd "$R/p5" && timeout 400 node g2.js 2026-12-05,2027-01-27,2027-01-04,2026-12-07 2>&1 | grep -E "^20|  end|errs|faults seen")
 }
-N=50
+s51(){ echo "## p5/g.js (günlük, nadir arızalı günler dahil, bölüm 2/2)"; (cd "$R/p5" && timeout 400 node g2.js 2027-01-08,2026-12-09,2026-12-10,2026-12-11 2>&1 | grep -E "^20|  end|errs|faults seen")
+}
+N=51
 for n in $(seq -w 1 $N); do while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n; done; "s$n" > "$W/$n" 2>&1 & done; wait
 { echo "# $T  $1"; echo "## build"; cat "$W/build"
   echo "## sha256 qso-ready.html"; sha256sum "$R/qsoready/qso-ready.html"

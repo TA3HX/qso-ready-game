@@ -1250,6 +1250,7 @@
     "menu": "Array. Radio menu items a mission uses: {id, label, path, options [], default, unit, note, verified, src, verify}.",
     "cable.data": "false for a USB cable that carries power only (no D+/D− lines). Omitted when the cable carries data.",
     "pc": "Computers: {os, audio (built-in sound device name), verified, src}.",
-    "software": "Software records: settings the program offers and how its controls behave, from its user guide."
+    "software": "Software records: settings the program offers and how its controls behave, from its user guide.",
+    "rf.max_w_by_mhz": "Array of [up to MHz, W]. Power limit per frequency range, where the source gives one."
   }
 }

@@ -344,3 +344,12 @@ Kurallar: AUDIT/PROTOKOL.md · Tasarım notları: AUDIT/TASARIM-NOTLARI.md
 - Test: yeni p6/tgrab.js (4 telsiz, 3 görünüm, 2 ekran genişliği, 618 uç ve düğme; v47 derlemesinde kalıyor). p6/tfree.js'e tuner + bölücü için üç durum eklendi. test-all.sh artık 1–12. görevlerin ve sekiz günlük bulmacanın tamamlandığını arıyor; sürüm 47'nin kaydı bu şartla kalıyor. Eski testlerde sürüklerken kendiliğinden kaydırma kapatıldı (yüklü makinede hedefi kaydırıyordu); ekran kenarında kaydırma bu yüzden otomatik sınanmıyor.
 - ShackVault: oyundaki 69 kayıtta yapı denetimi (soket kodları, eş konnektörler, konumlar, bant aralıkları, akım ve güç tutarlılığı) sorun bulmadı. 218 değer `verified: false`; çoğu panel konumu. Değerler kaynaklarla karşılaştırılmadı, katalog değişmedi.
 - Test: `AUDIT/tests/20261231T074214Z.txt` → hata yok (1–12. görevler tamam, günlük görev 8/8 çözüldü).
+
+## Kılavuzlardan 16 katalog düzeltmesi (sürüm 49)
+- ShackVault (p1_22p.py, 149 kayıt; ayrıntı CHANGELOG-2.2.md): IC-7300MK2, IC-7610, IC-9700 menüleri; IC-2730A ve FTM-300DR akımları; AT-778UV güç kademeleri; TM-V71A kapatma ve kablo adı; IC-7610 kablo sigortası; CX-210A frekansa göre güç (`rf.max_w_by_mhz`).
+- `verified:true` yalnız kılavuzun kendisinde okunan değerlerde (IC-2730A akımları, AT-778UV güç kademeleri). Alıntıdan görülen ya da bir kısmı varsayım olan kayıtlar `verified:false`, durumu `verify` alanında.
+- Oyun: IC-7610 ve IC-9700'de USB SEND port adıyla eşleşiyor (`USB1(A) RTS`, `USB(A) RTS`); eski kayıttaki `RTS`/`DTR` A portuna çevriliyor. DATA MOD'da USB içeren her seçenek ses alıyor. IC-7300MK2 fabrika ayarıyla bilgisayardan ses alıyor. TM-V71A tek basışla kapanıyor.
+- Bilinen sınır: IC-7610 ve IC-9700 bilgisayarda oyunda tek COM portuyla görünüyor; USB SEND'in (B) seçenekleri seçilebiliyor ama yayına geçirmiyor.
+- Açık: panel ve soket konumları, AT-778UV'nin gerçek akımı, IC-7610 ve IC-9700 kapatma süresi doğrulanmadı. IC-2730A kılavuzu açmak için de 1 sn basılı tutmayı, FTM-300DR kılavuz alıntıları açma ve kapamada basılı tutmayı söylüyor; oyunda ikisi de tek basışla açılıyor.
+- Test: yeni p6/tval.js (11 menü durumu, eski kayıt dönüşümü, TM-V71A güç tuşu, gömülü değerler).
+- Test: `AUDIT/tests/20261231T091208Z.txt` → hata yok (1–12. görevler tamam, günlük görev 8/8 çözüldü).

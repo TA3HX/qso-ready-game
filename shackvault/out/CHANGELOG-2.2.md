@@ -153,3 +153,11 @@ Kaynaklar: Icom IC-705 Basic Manual s. 8-15, 8-16, 13-2; Yaesu FT-891 Operating 
 - `icom-ic-7300mk2`: SO-239 ANT, 2 × SMA RX ANT IN/OUT, LAN, USB Type-C (çift sanal COM + ses), DC 13,8 V ±%15, TX 21 A, RX 0,7 A (bekleme) / 1,25 A (en yüksek ses), 100 W (HF/50 MHz), 50 W (70 MHz, Avrupa sürümü), 240×94×237,6 mm, 4,1 kg, 4,3 inç IPS dokunmatik. Kaynak: Icom America ve Icom Japan ürün sayfaları. HDMI çıkışı var ama oyunda soketi çizilmiyor.
 - VARSAYIM (verified:false): soket konumları, POWER tuşu (2 sn basılı tut), menü adları ve COM port adları IC-7300'den alındı; Basic Manual PDF indirme sayfasının arkasında, okunamadı. DC konnektörü ve kablo uzunluğu/sigortası sayfalarda yok.
 - `icom-ic-7300mk2-dc`: telsizle gelen DC kablosu (konnektör IC-7300 varsayımı).
+
+## 2.2 Kılavuzlardan 16 düzeltme (p1_22p.py)
+
+- IC-7300MK2 DATA MOD varsayılanı USB. IC-7610 DATA1 MOD ve IC-9700 DATA MOD varsayılanı ACC; IC-9700'de öğenin adı DATA MOD. İki telsizde MOD seçeneklerine MIC,USB ve LAN eklendi, USB SEND seçenekleri (A) ve (B) portları için ayrı DTR/RTS oldu.
+- IC-2730A 13 A / 1,2 A, güç kaynağı en az 15 A. FTM-300DR 11 A / 0,5 A, güç kaynağı en az 15 A. AT-778UV 25/15/5 W, güç kaynağı 12 A.
+- TM-V71A tek basışla kapanır. Telsizle gelen DC kablosu PG-20 değil (PG-20 ayrı satılan 7 m kablo); kayıt kimliği değişmedi. IC-7610 DC kablo sigortası 30 A.
+- CX-210A gücü frekansa göre: `rf.max_w_by_mhz` (yeni alan).
+- `verified:true` yalnız kılavuzun kendisinde okunan değerlerde: IC-2730A akımları, AT-778UV güç kademeleri. Alıntıdan görülenler `verified:false`.

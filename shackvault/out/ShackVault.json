@@ -829,10 +829,10 @@
           "MIC,ACC",
           "USB"
         ],
-        "default": "ACC",
+        "default": "USB",
         "verified": false,
-        "src": "Assumed from the IC-7300 (HRD support article for that model); the MK2 manual was not read",
-        "verify": "Confirm menu names and defaults in the IC-7300MK2 manual."
+        "src": "Icom IC-7300MK2 Basic Manual, DATA MOD (Default: USB); seen in excerpts of the manual on 2026-12-31; the page itself was not read",
+        "verify": "Default from an excerpt; the option names are assumed from the IC-7300."
       },
       {
         "id": "civ_baud",
@@ -1251,16 +1251,18 @@
       {
         "id": "usb_send",
         "label": "USB SEND",
-        "path": "SET > Connectors > USB SEND",
+        "path": "SET > Connectors > USB SEND/Keying > USB SEND",
         "options": [
           "OFF",
-          "DTR",
-          "RTS"
+          "USB1(A) DTR",
+          "USB1(A) RTS",
+          "USB1(B) DTR",
+          "USB1(B) RTS"
         ],
         "default": "OFF",
         "verified": false,
-        "src": "Ham Radio Deluxe support: IC-7610 USB Setup Configuration (support.hamradiodeluxe.com, article 51000083466)",
-        "verify": "The page only says \"USB Send = OFF\"; the option names DTR and RTS are assumed from the USB keying items.",
+        "src": "Icom IC-7610 CI-V Reference Guide (2021), read 2026-12-31 (item name and options); IC-7610 Basic Manual (Default: OFF)",
+        "verify": "The options were read in the guide; the default was seen in excerpts of the manual on 2026-12-31; the page itself was not read.",
         "note": "Lets the PC key the radio with the RTS or DTR line of the USB port. Off for CAT keying."
       },
       {
@@ -1271,12 +1273,14 @@
           "MIC",
           "ACC",
           "MIC,ACC",
-          "USB"
+          "USB",
+          "MIC,USB",
+          "LAN"
         ],
-        "default": "MIC,ACC",
+        "default": "ACC",
         "verified": false,
-        "src": "Ham Radio Deluxe support: IC-7610 USB Setup Configuration (support.hamradiodeluxe.com, article 51000083466)",
-        "verify": "Default and option names are assumed; the page only says the value to set is USB."
+        "src": "Icom IC-7610 CI-V Reference Guide (2021), read 2026-12-31 (item name and options); IC-7610 Basic Manual (Default: ACC)",
+        "verify": "The options were read in the guide; the default was seen in excerpts of the manual on 2026-12-31; the page itself was not read."
       },
       {
         "id": "civ_baud",
@@ -4217,32 +4221,36 @@
       {
         "id": "usb_send",
         "label": "USB SEND",
-        "path": "SET > Connectors > USB SEND",
+        "path": "SET > Connectors > USB SEND/Keying > USB SEND",
         "options": [
           "OFF",
-          "DTR",
-          "RTS"
+          "USB(A) DTR",
+          "USB(A) RTS",
+          "USB(B) DTR",
+          "USB(B) RTS"
         ],
         "default": "OFF",
         "verified": false,
-        "src": "Icom IC-9700 assumed like the IC-7610 (not read from a manual)",
-        "verify": "Assumed to work like the IC-7300 item; not read from a manual.",
+        "src": "Icom IC-9700 CI-V Reference Guide, read 2026-12-31 (item name and options); IC-9700 Basic Manual (Default: OFF)",
+        "verify": "The options were read in the guide; the default was seen in excerpts of the manual on 2026-12-31; the page itself was not read.",
         "note": "Lets the PC key the radio with the RTS or DTR line of the USB port. Off for CAT keying."
       },
       {
         "id": "data_mod",
-        "label": "DATA1 MOD",
-        "path": "SET > Connectors > MOD Input > DATA1 MOD",
+        "label": "DATA MOD",
+        "path": "SET > Connectors > MOD Input > DATA MOD",
         "options": [
           "MIC",
           "ACC",
           "MIC,ACC",
-          "USB"
+          "USB",
+          "MIC,USB",
+          "LAN"
         ],
-        "default": "MIC,ACC",
+        "default": "ACC",
         "verified": false,
-        "src": "Icom IC-9700 assumed like the IC-7610 (not read from a manual)",
-        "verify": "Default and option names are assumed; the page only says the value to set is USB."
+        "src": "Icom IC-9700 CI-V Reference Guide, read 2026-12-31 (item name and options); IC-9700 Basic Manual (Default: ACC)",
+        "verify": "The options were read in the guide; the default was seen in excerpts of the manual on 2026-12-31; the page itself was not read."
       },
       {
         "id": "civ_baud",
@@ -4715,7 +4723,7 @@
     ],
     "digital_modes": [],
     "tx_power_max_w": 25,
-    "tx_power_text": "25W / 10W / 5W",
+    "tx_power_text": "25W / 15W / 5W",
     "memory_channels": 200,
     "accessory_socket": "RJ45 / USB Programming",
     "antenna_connectors": [
@@ -4806,11 +4814,11 @@
         "w_max": 25,
         "levels": [
           25,
-          10,
+          15,
           5
         ],
-        "verified": false,
-        "src": "v2.0 tx_power_text"
+        "verified": true,
+        "src": "AnyTone AT-778UV Instruction Manual, specifications, p. 29, read 2026-12-31"
       }
     ],
     "links": {
@@ -4848,10 +4856,10 @@
       "tol_text": "13.8 V DC ±15%",
       "tx_a_max": 8,
       "rx_a": 0.8,
-      "psu_min_a": 8,
+      "psu_min_a": 12,
       "verified": false,
-      "src": "AT-778UV: 13.8 V DC; current figures are approximate values for a 25 W VHF/UHF mobile",
-      "verify": "Transmit and receive current are approximate; confirm in the radio manual."
+      "src": "AnyTone AT-778UV Instruction Manual, 3.2.2 (recommended supply capacity 12 A), read 2026-12-31; transmit and receive current are approximate values for a 25 W mobile",
+      "verify": "Transmit and receive current are approximate; the manual gives only the supply capacity."
     },
     "look": {
       "dims_mm": [
@@ -5309,12 +5317,11 @@
       "v_min": 11.73,
       "v_max": 15.87,
       "tol_text": "13.8 V DC ±15%",
-      "tx_a_max": 12,
-      "rx_a": 1.1,
-      "psu_min_a": 12,
-      "verified": false,
-      "src": "IC-2730A: 13.8 V DC; current figures are approximate values for a 50 W VHF/UHF mobile",
-      "verify": "Transmit and receive current are approximate; confirm in the radio manual."
+      "tx_a_max": 13,
+      "rx_a": 1.2,
+      "psu_min_a": 15,
+      "verified": true,
+      "src": "Icom IC-2730A/IC-2730E Instruction Manual (Oct 2024), specifications (13.8 V DC ±15%; transmit 13.0 A maximum, standby 1.2 A, maximum audio 1.8 A) and installation (source of at least 15 A), read 2026-12-31"
     },
     "look": {
       "dims_mm": [
@@ -5799,17 +5806,17 @@
       {
         "id": "power",
         "label": "PWR",
-        "kind": "hold",
+        "kind": "push",
         "action": "power",
         "face": "front",
         "pos": [
           0.07,
           0.22
         ],
-        "note": "Push to switch on; hold 1 second to switch off.",
+        "note": "Push to switch on; push again to switch off.",
         "verified": false,
-        "src": "Kenwood TM-V71A Operation Manual (manual notation: hold = 1 s)",
-        "verify": "On/off behaviour and key position approximate."
+        "src": "Kenwood TM-V71A/E Instruction Manual, p. 14 (Switching the Power ON/OFF), read 2026-12-31",
+        "verify": "The on/off behaviour was read in the manual; the key position is approximate."
       }
     ],
     "power_in": {
@@ -7286,12 +7293,12 @@
       "v_min": 11.73,
       "v_max": 15.87,
       "tol_text": "13.8 V DC ±15%",
-      "tx_a_max": 12,
-      "rx_a": 1.0,
-      "psu_min_a": 12,
+      "tx_a_max": 11,
+      "rx_a": 0.5,
+      "psu_min_a": 15,
       "verified": false,
-      "src": "FTM-300DR: 13.8 V DC; current figures are approximate values for a 50 W VHF/UHF mobile",
-      "verify": "Transmit and receive current are approximate; confirm in the radio manual."
+      "src": "Yaesu FTM-300DR/DE Operating Manual (receive 0.5 A; 11 A at 50 W on 144 and 430 MHz; external supply of 15 A or more)",
+      "verify": "The figures were seen in excerpts of the manual on 2026-12-31; the page itself was not read."
     },
     "look": {
       "dims_mm": [
@@ -13445,7 +13452,7 @@
   {
     "id": "kenwood-pg-20",
     "brand": "Generic",
-    "model": "PG-20 DC power cable (supplied with TM-V71A)",
+    "model": "DC power cable (supplied with TM-V71A)",
     "type": "cable",
     "category": "CBL-DC",
     "segment": "amateur",
@@ -13472,8 +13479,8 @@
       "len_m": 1.5,
       "fuse_a": 20,
       "verified": false,
-      "src": "Kenwood TM-V71A package (DC power cable with fuses)",
-      "verify": "Part number PG-20, connector shape, length and fuse (20 A assumed) not confirmed."
+      "src": "Kenwood TM-V71A/E Instruction Manual, supplied accessories and fuse table (DC power cable, 20 A fuses), read 2026-12-31",
+      "verify": "The fuse was read in the manual; connector shape and length are assumed. The record id keeps the old name: PG-20 is a separate 7 m optional cable."
     }
   },
   {
@@ -13504,10 +13511,10 @@
         }
       ],
       "len_m": 1.5,
-      "fuse_a": 25,
+      "fuse_a": 30,
       "verified": false,
-      "src": "Icom IC-7610 package (DC power cable with fuses)",
-      "verify": "Connector shape, length and fuse rating (25 A assumed) not confirmed."
+      "src": "Icom IC-7610 Basic Manual (DC power cable fuse 32 V 30 A)",
+      "verify": "The fuse rating was seen in excerpts of the manual on 2026-12-31; the page itself was not read; connector shape and length are assumed."
     }
   },
   {
@@ -14141,8 +14148,26 @@
       "isolation_db": "> 70 dB DC-200 MHz, > 60 dB 200-1000 MHz",
       "positions": 2,
       "verified": false,
-      "src": "Diamond CX-210A as listed by Walcott Radio (DC-1000 MHz, SO-239, insertion loss, isolation, size)",
-      "verify": "Walcott lists 1.5 kW; other sellers give no power rating and one reviewer doubts the contacts. Which unused port is grounded is not stated."
+      "src": "Universal Radio and DX Engineering CX-210A pages, read 2026-12-31 (CW power per frequency range); Walcott Radio (DC-1000 MHz, SO-239, insertion loss, isolation, size)",
+      "verify": "Seller pages, not a Diamond data sheet. max_w is the figure up to 30 MHz; max_w_by_mhz lists [up to MHz, W]. How the unused port is terminated is not stated.",
+      "max_w_by_mhz": [
+        [
+          30,
+          1500
+        ],
+        [
+          150,
+          1000
+        ],
+        [
+          500,
+          500
+        ],
+        [
+          1000,
+          250
+        ]
+      ]
     },
     "ports": [
       {
