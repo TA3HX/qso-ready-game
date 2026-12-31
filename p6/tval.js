@@ -25,6 +25,14 @@ const press=async()=>{await p.locator('[data-act="pwr:v71a"]').first().click({de
 await p.locator('button[data-v="front"]').first().click().catch(()=>{});
 const s0=await on(),s1=await press(),s2=await press();console.log('v71a power',s0,s1,s2);ok(s1!==s0&&s2===s0,'v71a one press each way');
 const cx=await p.evaluate(()=>itemDesc0('cx'));ok(/≤500 MHz 500 W/.test(cx),'cx text '+cx);await p.close();
+// IC-2730A and FTM-300DR: a short press changes nothing (and says to hold), holding 1 s switches both ways
+for(const rk of ['ic2730','ftm300']){const p=await page(`if(!localStorage.getItem('qsor-p4'))localStorage.setItem('qsor-p4',JSON.stringify({cur:'m3',L:'en',won:{},save:{},pick:{r:'${rk}',a:'gp9'}}))`);
+ const on=()=>p.evaluate(rk=>!!((JSON.parse(localStorage.getItem('qsor-p4')).save.m3||{}).on||{})[rk],rk),msg=()=>p.evaluate(()=>document.getElementById('msg').textContent);
+ await p.locator('button[data-v="front"]').first().click().catch(()=>{});
+ const press=async ms=>{const l=p.locator(`[data-act="pwr:${rk}"]`).first();await l.scrollIntoViewIfNeeded();const q=await l.boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height/2);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();await p.waitForTimeout(150);return on()};
+ if(!await press(1400))await press(1400);// start from on
+ const a=[await press(60)],m1=await msg();a.push(await press(1400));a.push(await press(60));const m2=await msg();a.push(await press(1400));
+ console.log(rk,'short/hold/short/hold',a.join(' '));ok(a.join()==='true,false,false,true',rk+' '+a);ok(/hold/i.test(m1)&&/hold/i.test(m2),rk+' hint '+m1+' | '+m2);await p.close()}
 // the values the page embeds
 const js=html.slice(html.indexOf('const CAT=')+10),C=JSON.parse(js.slice(0,js.indexOf(';\n'))).dev,q=k=>{const w=C[k].power_in;return[w.tx_a_max,w.rx_a,w.psu_min_a].join('/')};
 const v={ic:q('icom-ic-2730a'),ft:q('yaesu-ftm-300dr'),at:q('anytone-at-778uv'),cab:C['kenwood-pg-20'].model,fu:C['icom-ic-7610-dc'].cable.fuse_a,l97:C['icom-ic-9700'].menu.find(m=>m.id==='data_mod').label};

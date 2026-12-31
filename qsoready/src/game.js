@@ -24,7 +24,7 @@ const tunMax=tk=>IT[tk].d.rf.match_swr_max||3;
 // a tuner in the line, cabled the right way round and tuned for this antenna on this band, brings the SWR to about 1.2
 function swrSeen(ak,b){const raw=swrOf(ak,b);try{const T=rfEv().tun;if(T&&T.linked&&!T.rev&&S.tun&&S.tun.k===ak+'|'+(b||BAND())&&raw<=tunMax(T.tk))return 1.2}catch(e){}return raw}
 // how a power key switches on and off, where the catalog says only "push" or "hold"
-const RULE={'icom-ic-705':{off:'hold',hold_s:1},'yaesu-ft-891':{on:'hold',off:'hold',hold_s:1},'icom-ic-7300':{off:'hold',hold_s:2},'icom-ic-7300mk2':{off:'hold',hold_s:2},'yaesu-ftm-300dr':{off:'hold',hold_s:1},'icom-ic-2730a':{off:'hold',hold_s:1},'anytone-at-778uv':{off:'hold',hold_s:1},'icom-ic-7610':{off:'hold',hold_s:2},'icom-ic-9700':{off:'hold',hold_s:2},'surecom-sw-102':{on:'hold',off:'hold',hold_s:2},'surecom-sw-102hf':{on:'hold',off:'hold',hold_s:2}};
+const RULE={'icom-ic-705':{off:'hold',hold_s:1},'yaesu-ft-891':{on:'hold',off:'hold',hold_s:1},'icom-ic-7300':{off:'hold',hold_s:2},'icom-ic-7300mk2':{off:'hold',hold_s:2},'yaesu-ftm-300dr':{on:'hold',off:'hold',hold_s:1},'icom-ic-2730a':{on:'hold',off:'hold',hold_s:1},'anytone-at-778uv':{off:'hold',hold_s:1},'icom-ic-7610':{off:'hold',hold_s:2},'icom-ic-9700':{off:'hold',hold_s:2},'surecom-sw-102':{on:'hold',off:'hold',hold_s:2},'surecom-sw-102hf':{on:'hold',off:'hold',hold_s:2}};
 
 for(const id in DEV){const d=DEV[id];if(d.type==='multiplexer'){d.gameNote=1;d.ports.forEach(p=>{if(p.conn==='uhf-m')p.conn='uhf-f'})}}// game simplification: pigtail plugs become SO-239 sockets
 const IT={},CAB={},END={};
@@ -1227,9 +1227,10 @@ function ambSync(E){const rk=R1(),on=!!(rk&&S.on[rk]),m=SND&&!LST&&on?ambKind(on
  if(m!==AMBM){if(AMBN){AMBN.stop();AMBN=null}AMBM=m;
  if(m!=='off')try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();AMBN=ambBuild(m)}catch(e){AMBM=''}}
  document.documentElement.dataset.amb=AMBN?AMBM:m==='off'?'off':'fail'}
-const VER='49';
+const VER='50';
 // v46: what changed, for players who never open GitHub (newest first; one line per version, TR and EN)
 const NEWS=[
+ {v:'50',d:'2026-12-31',tr:'IC-2730A ve FTM-300DR gerçekteki gibi açılıyor: güç tuşunu 1 saniye basılı tut.',en:'The IC-2730A and FTM-300DR switch on as the real radios do: hold the power key for 1 second.'},
  {v:'49',d:'2026-12-31',tr:'Cihaz değerleri kılavuzlara göre düzeltildi: IC-7300MK2, IC-7610 ve IC-9700 menüleri, IC-2730A ve FTM-300DR akımları, AT-778UV güç kademeleri, CX-210A güç sınırları. TM-V71A tek basışla kapanıyor.',en:'Device values corrected from the manuals: IC-7300MK2, IC-7610 and IC-9700 menus, IC-2730A and FTM-300DR currents, AT-778UV power levels, CX-210A power limits. The TM-V71A switches off with one press.'},
  {v:'48',d:'2026-12-31',tr:'Birbirine yakın kablo uçları ve düğmeler karışmıyor: dokunduğun yere en yakın olan seçiliyor. Tuner ile duplexer ya da triplexer aynı hatta birlikte çalışıyor.',en:'Cable ends and keys that sit close together no longer get mixed up: the one nearest to your touch is taken. A tuner works together with a duplexer or triplexer on the same line.'},
  {v:'47',d:'2026-12-31',tr:'Serbest kurulumda ikinci ve üçüncü anten de çalışıyor; duplexer ya da triplexer üzerinden birden çok antene yayın ve bilgisayardan Tune yapılıyor. Yanmış telsizi çıkarınca yerine yenisinin konabileceği yazıyor.',en:'In free build the second and third antennas work too; a duplexer or triplexer can feed several antennas, and Tune from the computer goes through it. Taking a burnt radio off now says a new one can go in.'},

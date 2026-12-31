@@ -161,3 +161,7 @@ Kaynaklar: Icom IC-705 Basic Manual s. 8-15, 8-16, 13-2; Yaesu FT-891 Operating 
 - TM-V71A tek basışla kapanır. Telsizle gelen DC kablosu PG-20 değil (PG-20 ayrı satılan 7 m kablo); kayıt kimliği değişmedi. IC-7610 DC kablo sigortası 30 A.
 - CX-210A gücü frekansa göre: `rf.max_w_by_mhz` (yeni alan).
 - `verified:true` yalnız kılavuzun kendisinde okunan değerlerde: IC-2730A akımları, AT-778UV güç kademeleri. Alıntıdan görülenler `verified:false`.
+
+## 2.2 IC-2730A ve FTM-300DR güç tuşu (p1_22q.py)
+
+- İki telsiz de basılı tutarak açılıp kapanıyor. IC-2730A: 1 sn (kılavuzda okundu). FTM-300DR: kılavuz alıntısı, süre yazmıyor (`verified:false`; oyunda 1 sn).

@@ -353,3 +353,8 @@ Kurallar: AUDIT/PROTOKOL.md · Tasarım notları: AUDIT/TASARIM-NOTLARI.md
 - Açık: panel ve soket konumları, AT-778UV'nin gerçek akımı, IC-7610 ve IC-9700 kapatma süresi doğrulanmadı. IC-2730A kılavuzu açmak için de 1 sn basılı tutmayı, FTM-300DR kılavuz alıntıları açma ve kapamada basılı tutmayı söylüyor; oyunda ikisi de tek basışla açılıyor.
 - Test: yeni p6/tval.js (11 menü durumu, eski kayıt dönüşümü, TM-V71A güç tuşu, gömülü değerler).
 - Test: `AUDIT/tests/20261231T091208Z.txt` → hata yok (1–12. görevler tamam, günlük görev 8/8 çözüldü).
+
+## IC-2730A ve FTM-300DR basılı tutarak açılıyor (sürüm 50)
+- Oyun ve ShackVault (p1_22q.py): iki telsizin güç tuşu açarken de 1 sn basılı tutuluyor; kısa basış durumu değiştirmiyor, ipucu veriyor. IC-2730A'nın 1 saniyesi kılavuzda okundu. FTM-300DR için kılavuz alıntısı süre vermiyor, 1 sn oyunun kabulü (`verified:false`).
+- Test: p6/tval.js'e iki telsiz için kısa ve uzun basış, açma ve kapama eklendi.
+- Test: `AUDIT/tests/20261231T093714Z.txt` → hata yok (1–12. görevler tamam, günlük görev 8/8 çözüldü).
