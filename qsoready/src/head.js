@@ -18,7 +18,7 @@ const BANDS={'80m':[3.573,'HF'],'40m':[7.074,'HF'],'30m':[10.136,'HF'],'20m':[14
 const SWRT={'diamond-cp-vu8':{'80m':3.4,'40m':2.3,'20m':1.4,'15m':1.4,'10m':1.5,'6m':1.6,'2m':1.4,'70cm':1.5},'hustler-6btv':{'80m':1.9,'40m':1.5,'30m':1.5,'20m':1.4,'15m':1.6,'10m':1.7},'comet-gp-9':{'2m':1.3,'70cm':1.4},'generic-vertical-2m':{'2m':1.3},'generic-vertical-70cm':{'70cm':1.4},'diamond-x50n':{'2m':1.4,'70cm':1.5},'diamond-x510n':{'2m':1.3,'70cm':1.4},'diamond-rh770':{'2m':1.6,'70cm':1.7},'nagoya-na-771':{'2m':1.8,'70cm':1.9},'arrow-ii-146-437-10wbp':{'2m':1.3,'70cm':1.4},'generic-endfed-wire':{'80m':5.5,'40m':5.5,'30m':5.5,'20m':5.5,'15m':5.5,'10m':5.5}};
 const radioBands=rk=>Object.keys(BANDS).filter(b=>IT[rk].d.bands.includes(BANDS[b][1])),antBands=ak=>Object.keys(BANDS).filter(b=>inBand(IT[ak].d,BANDS[b][0]));
 const BAND=()=>bandOf(R1());
-function bandOf(rk){if(!rk)return'20m';const rb=radioBands(rk);if(S.band&&rb.includes(S.band))return S.band;const ak=S.place.ant,cm=ak?rb.filter(b=>antBands(ak).includes(b)):[],l=cm.length?cm:rb;return PREF.find(b=>l.includes(b))||l[0]}
+function bandOf(rk){if(!rk)return'20m';const rb=radioBands(rk);if(S.band&&rb.includes(S.band))return S.band;const ak=M().free&&rk===R1()?rfEv().ak:S.place.ant,cm=ak?rb.filter(b=>antBands(ak).includes(b)):[],l=cm.length?cm:rb;return PREF.find(b=>l.includes(b))||l[0]}
 const swrOf=(ak,b)=>(SWRT[IT[ak].d.id]||{})[b||BAND()]||19.9;
 const tunMax=tk=>IT[tk].d.rf.match_swr_max||3;
 // a tuner in the line, cabled the right way round and tuned for this antenna on this band, brings the SWR to about 1.2
@@ -186,14 +186,15 @@ function m7start(){const r='ic7300',q='v71a',p='psu25',b={place:{r1:r,r2:q,pw:p}
 const mxPass=(mk,f)=>IT[mk].d.ports.filter(p=>p.id!=='ant'&&p.range_mhz.some(([a,b])=>f>=a&&f<=b));
 const mxLinked=(E,rk)=>!!rk&&!!E.mx&&!!E.mx.R[rk]&&!!E.mx.R[rk].port;
 const mxSocks=rk=>{const mk=S.place.acc;if(!mk||!rk)return[];const ps=mxPass(mk,BANDS[bandOf(rk)][0]);return[rk+'.'+antPort(IT[rk].d).id,mk+'.'+(ps[0]||IT[mk].d.ports[1]).id]};
-function mxEv(){const mk=S.place.acc;if(!mk||IT[mk].d.type!=='multiplexer')return null;const ak=S.place.ant,Lk={};
+function mxEv(){const mk=S.place.acc;if(!mk||IT[mk].d.type!=='multiplexer')return null;const Lk={};let ak=S.place.ant;
  for(const c in CAB)if(S.out[c]&&isCoax(c)){const[a,b]=CAB[c].map(e=>S.att[e]);if(a&&b){Lk[a]=b;Lk[b]=a}}
+ if(M().free)ak=antsOn().find(a=>Lk[mk+'.ant']===a+'.feed')||ak;
  const af=ak&&ak+'.feed',R={};for(const rk of radios()){const t=Lk[rk+'.'+antPort(IT[rk].d).id];R[rk]={port:t&&t.startsWith(mk+'.')&&t!==mk+'.ant'?t.slice(mk.length+1):null}}
  return{mk,ak,feed:!!af&&Lk[mk+'.ant']===af,R}}
 // mission 10: the radio sits on the common ANT socket, each antenna on the socket that passes its band
-function dxEv(){const mk=S.place.acc;if(!M().dx||!mk||IT[mk].d.type!=='multiplexer')return null;const rk=R1(),Lk={};
+function dxEv(){const mk=S.place.acc;if(!(M().dx||M().free)||!mk||IT[mk].d.type!=='multiplexer')return null;const rk=R1(),Lk={};
  for(const c in CAB)if(S.out[c]&&isCoax(c)){const[a,b]=CAB[c].map(e=>S.att[e]);if(a&&b){Lk[a]=b;Lk[b]=a}}
- const ra=rk&&rk+'.'+antPort(IT[rk].d).id,on={};
+ const ra=rk&&rk+'.'+antPort(IT[rk].d).id,on={};if(!M().dx&&!(ra&&Lk[ra]===mk+'.ant'))return null;// free bench: only when the radio sits on the common socket
  for(const p of IT[mk].d.ports){if(p.id==='ant')continue;const t=Lk[mk+'.'+p.id];for(const sk of['ant','ant2','ant3']){const a=S.place[sk];if(a&&t===a+'.feed')on[p.id]=a}}
  return{mk,rk,com:!!ra&&Lk[ra]===mk+'.ant',on}}
 const dxOk=(E,f,b)=>{const X=E.dx;if(!X)return false;const p=mxPass(X.mk,f)[0],a=p&&X.on[p.id];return!!a&&swrOf(a,b)<=3};
@@ -639,7 +640,10 @@ const capOf=sid=>sid==='wall'?1:(CAP_N[sockConn(sid)]||1);
 const psuOut=sid=>!!sid&&!!S.place.pw&&sid.startsWith(S.place.pw+'.')&&sockPort(sid).dir==='out';
 
 // ---- power path, and the RF path radio → (meter) → antenna ----
-function rfEv(){const rk=R1(),mk=S.place.acc,ak=S.place.ant,Lk={};
+const antsOn=()=>['ant','ant2','ant3'].map(k=>S.place[k]).filter(Boolean);
+// the free bench can hold three antennas: the one the active radio reaches counts, else the first
+function rfEv(){const as=antsOn(),e=rfEvA(S.place.ant);if(!M().free||e.ok)return e;for(const a of as){const x=rfEvA(a);if(x.ok)return x}return e.ak?e:rfEvA(as[0]||null)}
+function rfEvA(ak){const rk=R1(),mk=S.place.acc,Lk={};
  for(const c in CAB)if(S.out[c]&&isCoax(c)){const[a,b]=CAB[c].map(e=>S.att[e]);if(a&&b){Lk[a]=b;Lk[b]=a}}
  let swi=null;
  if(mk&&(IT[mk].d.type==='coax_switch'||(IT[mk].d.rf||{}).tee)){const by={};for(const k of radios()){const q=Lk[k+'.'+antPort(IT[k].d).id];if(q===mk+'.p1'||q===mk+'.p2')by[k]=q.slice(mk.length+1)}const sel=(IT[mk].d.rf||{}).tee?(by[rk]||'p1'):(S.sw||(S.sw={}))[mk]||'p1';
@@ -1142,7 +1146,7 @@ function render(){const L=t(),ML=L.ms[CUR],E=ev(),cur=curStep(E),ST=ML.steps(),H
  const nx=MISSIONS[MISSIONS.findIndex(x=>x.id===CUR)+1],nb=document.getElementById('next');nb.hidden=!(S.won&&nx&&!nx.soon);nb.textContent=L.next;nb.className='btn go';
  document.getElementById('srch').innerHTML=L.srch.map(h=>`<th>${h}</th>`).join('');document.getElementById('t-srcs').textContent=L.srcS;
  {const rs=srcRows(L).slice().sort((x,y)=>String(x[0]).localeCompare(String(y[0]),L0,{sensitivity:'base'})||String(x[1]).localeCompare(String(y[1]),L0));document.getElementById('srcb').innerHTML=rs.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');document.getElementById('srcn').textContent=fill(L.srcN,{n:rs.length});document.getElementById('srcf').textContent=fill(L.data,{v:CAT.ver})}
- document.getElementById('beta').innerHTML=`<b>BETA</b>${esc(L.beta[0])} <a href="https://github.com/TA3HRJ/qso-ready-game/issues" target="_blank" rel="noopener">${esc(L.beta[1])}</a>`+(VPREV&&VPREV!==VER?` <span class="upd">${esc(fill(L.news.upd,{v:VER}))} <a href="#news">${esc(L.news.h)}</a></span>`:'');
+ document.getElementById('beta').innerHTML=`<b>BETA</b>${esc(L.beta[0])} <a href="https://github.com/TA3HX/qso-ready-game/issues" target="_blank" rel="noopener">${esc(L.beta[1])}</a>`+(VPREV&&VPREV!==VER?` <span class="upd">${esc(fill(L.news.upd,{v:VER}))} <a href="#news">${esc(L.news.h)}</a></span>`:'');
  {const N=L.news,nb=document.getElementById('newsb'),op=nb.querySelector('details')?.open;nb.innerHTML=`<details class="srcd"${op?' open':''}><summary><h2>${esc(N.h)}</h2><span>${esc(fill(N.cur,{v:VER,d:vDate(NEWS[0].d)}))}</span></summary><ul class="news">${NEWS.map(n=>`<li><b>${esc(fill(N.ver,{v:n.v}))}</b> <small>${esc(vDate(n.d))}</small> ${esc(L0==='tr'?n.tr:n.en)}</li>`).join('')}</ul></details>`;
   const vl=document.getElementById('verl');if(vl)vl.textContent=fill(N.cur,{v:VER,d:vDate(NEWS[0].d)})}
  document.getElementById('disc').innerHTML=L.disc.map(p=>`<p>${esc(p)}</p>`).join('');
@@ -1167,7 +1171,7 @@ function feedback(){const E=ev(),n={m:CUR,att:{...S.att},done:steps().filter(x=>
 let LST=false,LSTN=null,LSTM='';
 function rxMode(E){const rk=R1();if(!rk||!S.on[rk])return'off';if(!M().open.includes('ant'))return'hiss';let sw=null;
  if(E.dx){const X=E.dx,ps=mxPass(X.mk,BANDS[BAND()][0]),a=X.com&&ps[0]&&X.on[ps[0].id];if(a)sw=swrOf(a)}
- else if(E.mx){const X=E.mx;if(X.feed&&X.R[rk]&&X.R[rk].port)sw=swrOf(X.ak)}
+ else if(E.mx&&!(M().free&&E.rf.ok)){const X=E.mx;if(X.feed&&X.R[rk]&&X.R[rk].port)sw=swrOf(X.ak)}
  else if(E.rf.ok&&!E.rf.rev&&!(E.rf.tun&&E.rf.tun.rev))sw=swrSeen(E.rf.ak);
  if(sw==null)return'hiss';if(sw>3)return'crackle';if(sw>1.8)return'weak';
  return E.pc&&E.pc.rx&&BANDS[BAND()][1]==='HF'?'ft8':'voice'}
@@ -1218,9 +1222,10 @@ function ambSync(E){const rk=R1(),on=!!(rk&&S.on[rk]),m=SND&&!LST&&on?ambKind(on
  if(m!==AMBM){if(AMBN){AMBN.stop();AMBN=null}AMBM=m;
  if(m!=='off')try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();AMBN=ambBuild(m)}catch(e){AMBM=''}}
  document.documentElement.dataset.amb=AMBN?AMBM:m==='off'?'off':'fail'}
-const VER='46';
+const VER='47';
 // v46: what changed, for players who never open GitHub (newest first; one line per version, TR and EN)
 const NEWS=[
+ {v:'47',d:'2026-12-31',tr:'Serbest kurulumda ikinci ve üçüncü anten de çalışıyor; duplexer ya da triplexer üzerinden birden çok antene yayın ve bilgisayardan Tune yapılıyor. Yanmış telsizi çıkarınca yerine yenisinin konabileceği yazıyor.',en:'In free build the second and third antennas work too; a duplexer or triplexer can feed several antennas, and Tune from the computer goes through it. Taking a burnt radio off now says a new one can go in.'},
  {v:'46',d:'2026-12-11',tr:'Masada yanmış telsiz varken görev bitmiyor. T adaptörü ve koaks anahtarının kendi simgeleri var. Serbest kurulumda iki telsiz yan yana. Chrome sekmesinde oyun simgesi görünüyor.',en:'A mission is not won while a burnt radio is on the bench. The T adapter and the coax switch have their own icons. In free build the two radios sit side by side. The game icon shows in the Chrome tab.'},
  {v:'45',d:'2026-12-11',tr:'Görevin masada başlattığı cihazlar çekmecede de duruyor: yanan telsizi çıkarıp yenisini takabilirsin.',en:'Devices a mission starts with also sit in their drawer: take a burnt radio off and put a new one in.'},
  {v:'44',d:'2026-12-11',tr:'Arka ve yan panellerde her cihazın kendi sırası var; dizüstünün soketleri okunuyor.',en:'Rear and side panels get one row per device; the laptop sockets are readable.'},
@@ -1368,10 +1373,10 @@ function place(dev,slot){const ty=STYPE[slot],L=t();
  if(was)S.place[was]=null;S.place[slot]=dev;
  say('placed',{n:itemName(dev)},'ok');
  if(M().free&&IT[dev].kind==='radio'){const c=SUP(dev);if(c&&!S.out[c]){S.out[c]=true;say('placedBox',{n:itemName(dev),c:itemName(c)},'ok')}}}
-function remove(dev){const was=slotOf(dev);if(!was)return;if(S.on[dev])return say('busyOn',null,'bad');if(S.flags){delete S.flags['tx_'+dev];delete S.flags.both}if(S.dead&&S.dead[dev]){delete S.dead[dev];say('rSwap',{n:itemName(dev)},'ok')}
+function remove(dev){const was=slotOf(dev),burnt=!!(S.dead||{})[dev];if(!was)return;if(S.on[dev])return say('busyOn',null,'bad');if(S.flags){for(const f in S.flags)if(f==='tx_'+dev||f==='mx_'+dev||f.startsWith('mx_'+dev+'_'))delete S.flags[f];delete S.flags.both}if(burnt){delete S.dead[dev];delete S.menu[dev]}// a new radio comes with factory menus
  for(const sid in(S.adp||{}))if(sid.startsWith(dev+'.'))delete S.adp[sid];
  let n=0;for(const e in S.att)if(S.att[e].startsWith(dev+'.')||(IT[dev].kind==='power'&&e==='cord')){delete S.att[e];if(e!=='cord')n++}
- S.place[was]=null;if(IT[dev].kind==='power')S.trip=false;say(n?'backLeads':'back',{n:itemName(dev)});
+ S.place[was]=null;if(IT[dev].kind==='power')S.trip=false;say(burnt?'rSwap':n?'backLeads':'back',{n:itemName(dev)},burnt?'ok':'');
  if(M().free&&IT[dev].kind==='radio'){const c=SUP(dev);if(c&&S.out[c]){CAB[c].forEach(e=>delete S.att[e]);S.out[c]=false}}}
 function takeOut(c){S.out[c]=true;const feed=isCoax(c)&&IT[c].d.cable.len_m>=GAME.feedMin,rk=radios().find(k=>cabFor(k)===c)||R1();if(rk&&!feed){if(S.view!=='both')S.view='sock';S.focus=rk}say('out',{n:itemName(c)})}
 function putBack(c){CAB[c].forEach(e=>delete S.att[e]);S.out[c]=false;say('back',{n:itemName(c)})}
@@ -1406,8 +1411,8 @@ function act(a,hold){const a0=a.split(':');if((M().free||M().sh)&&(a0[0]==='tx'|
   S.on[rk]=true;say('rOn',{...o,a:nf(d.power_in.rx_a)},'ok');return}
  if(kind==='tx'){const d=IT[rk].d,o=RO(rk);if(!S.on[rk])return say('txOff',o,'bad');
   if(S.tx[rk]){S.tx[rk]=false;return say('rx',o)}
-  if(M().dx)return dxTx(rk,o,E);
-  if(M().mux||(S.place.acc&&IT[S.place.acc].d.type==='multiplexer'))return mxTx(rk,o,E);
+  if(E.dx||M().dx)return dxTx(rk,o,E);
+  if(M().mux||(S.place.acc&&IT[S.place.acc].d.type==='multiplexer'&&!E.rf.ok))return mxTx(rk,o,E);
   const ant=M().open.includes('ant'),rf=E.rf;
   if(M().sh)for(const k of radios())if(k!==rk)S.tx[k]=false;
   if(rf.sw&&rf.sw.off)return say('swOff',{...o,n:rf.sw.sel.slice(1),m:rf.sw.mine.slice(1)},'bad');
@@ -1487,7 +1492,9 @@ function tune(){const pc=S.pc,rk=R1(),o=rk?RO(rk):{};
  if(!pc.aout||!P.has(pc.aout))return say('tNoOut',null,'bad');
  if(!S.on[rk])return say('txOff',o,'bad');
  if(!P.key)return say(P.keyWhy,{...o,m:pc.ptt,p:pc.pport},'bad');
- if(!rf.ok)return say('noAnt',o,'bad');if(rf.rev)return say('mRev',null,'bad');
+ const sp=!rf.ok&&S.place.acc&&IT[S.place.acc].d.type==='multiplexer';
+ if(sp){S.tx[rk]=false;(E.dx?dxTx:mxTx)(rk,o,E);if(!S.tx[rk])return}// through a splitter: its own checks speak
+ else if(!rf.ok)return say('noAnt',o,'bad');if(rf.rev)return say('mRev',null,'bad');
  pc.tune=true;S.tx[rk]=true;const E2=ev();if(E2.load>E2.P.output.a_peak)return;// settle() trips the supply
  if(!P.txAud){const l=(LINK[IT[rk].d.id]||{}).txUsb&&pc.aout===rk&&(IT[rk].d.menu||[]).find(m=>m.id==='data_mod');return say(l?'tNoAudM':'tNoAud',{...o,d:audName(pc.aout,'out'),l:l?l.label:'',u:l?l.path:''},'bad')}
  S.flags.tune=true;if(pc.rig===HRDR)S.flags.tuneH=true;const mk=rf.mk,md=mk&&IT[mk].d,w=IT[rk].d.tx_power_max_w;

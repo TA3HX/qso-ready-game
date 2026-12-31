@@ -2,9 +2,9 @@
 
 **Play: https://qsoready.aprsagent.com** · Free and open source (MIT) · Türkçe / English
 
-> **Beta.** The game is still in development and has known issues. Please [report what you find](https://github.com/TA3HRJ/qso-ready-game/issues).
+> **Beta.** The game is still in development and has known issues. Please [report what you find](https://github.com/TA3HX/qso-ready-game/issues).
 >
-> **Beta sürüm.** Oyun henüz geliştiriliyor ve bilinen sorunları var. Gördüğünüz hataları [buradan bildirin](https://github.com/TA3HRJ/qso-ready-game/issues).
+> **Beta sürüm.** Oyun henüz geliştiriliyor ve bilinen sorunları var. Gördüğünüz hataları [buradan bildirin](https://github.com/TA3HX/qso-ready-game/issues).
 
 QSO Ready Game is a ham radio station-building game. Pick a radio, a power supply and an antenna, plug the cables into the right sockets, and get on the air: power budget, SWR, duplexers and coax switches, USB/CAT control, logging, network remote control and a daily "find the fault" puzzle. It is realistic but game-like, in the spirit of Lego Technic.
 
@@ -15,7 +15,7 @@ QSO Ready Game is a ham radio station-building game. Pick a radio, a power suppl
 The game is one static HTML file, no server needed.
 
 ```bash
-git clone https://github.com/TA3HRJ/qso-ready-game
+git clone https://github.com/TA3HX/qso-ready-game
 cd qso-ready-game
 python3 -m http.server -d docs 8000   # then open http://localhost:8000
 ```

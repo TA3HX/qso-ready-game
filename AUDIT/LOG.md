@@ -245,8 +245,8 @@ Kurallar: AUDIT/PROTOKOL.md · Tasarım notları: AUDIT/TASARIM-NOTLARI.md
 
 ## VPS yayını ve bozuk açılan sayfa düzeltmesi (sürüm 37)
 - Model: Sonnet 5.5 · Test: tam paket koşulmadı (değişiklik yalnız docs/index.html sarmalayıcısı); canlı adreste p4/t.js ve tarayıcı denetimi (aşağıda) · Commit: a6d3745.
-- Yayın: https://qsoready.aprsagent.com (VPS 169.58.31.240, Apache `qsoready.conf`, dosya `/var/www/qsoready/index.html`, GoDaddy A kaydı, Let's Encrypt otomatik yenileme). GitHub Pages kullanılmadı.
-- Güncelleme: derle, sonra `docs/index.html` dosyasını sunucudaki `/var/www/qsoready/index.html` üzerine kopyala. `git push` siteyi güncellemez.
+- Yayın: https://qsoready.aprsagent.com (VPS, Apache, GoDaddy A kaydı, Let's Encrypt otomatik yenileme). GitHub Pages kullanılmadı.
+- Güncelleme: derle, sonra `docs/index.html` dosyasını sunucudaki sayfanın üzerine kopyala. `git push` siteyi güncellemez.
 - Hata (yayında yakalandı): docs/index.html `doctype`, `charset` ve `viewport` taşımıyordu; Türkçe harfler bozuk, telefonda sayfa 980 px genişlikte açılıyordu. Testler bu satırları kendileri eklediği için görmedi. Düzeltme: build.py docs/index.html'i tam belge olarak yazar.
 - Doğrulama: canlı adreste telefon (390 px) ve masaüstü, UTF-8, taşma ve konsol hatası yok; p4/t.js görev akışı canlı adrese karşı koşuldu (kazanımlar tamam, errs []).
 - Sınır: günlük görev "Kaydet" indirmesi ve diğer görevler canlı adreste ayrıca oynanmadı. Test paketi hâlâ docs/index.html'i değil qso-ready.html'i sınar.
@@ -322,3 +322,16 @@ Kurallar: AUDIT/PROTOKOL.md · Tasarım notları: AUDIT/TASARIM-NOTLARI.md
 - Sürüm ve yenilikler (TA3HX: "GitHub'a gitmeyenler de anlasın"): alt bilgide "Sürüm 46 · 11 Aralık 2026"; sayfanın altında açılır "Yenilikler" bölümü (39'dan beri her sürüm için bir satır, TR/EN, tarihli); oyunu daha önce açmış biri yeni sürümle ilk kez geldiğinde BETA satırında bir kez "Oyun güncellendi: sürüm 46. Yenilikler" yazar (`localStorage.qsor-ver`). p6/tdocs.js artık simgelerin `<head>`'de olduğunu, sürüm etiketini ve yenilikler listesini de denetliyor.
 - Aksesuar türleri (TA3HX: "duplexer triplexer gibi tanımlayıcı iyi olur, görseller hâlâ eksik"): çekmecede her aksesuarın açıklaması türüyle başlıyor — Duplexer (iki bant ayırıcı), Triplexer (üç bant ayırıcı), SWR/güç metre, Koaks anahtarı, Yönlendirici; T adaptörünün metni zaten "T adaptörü" ile başlıyor. Bant ayırıcı simgesinde çıkış sayısı kadar soket ve DUP/TRI yazısı. TA3HX'in gördüğü ekran canlıdaki v45'ti; T ve anahtar simgeleri bu sürümle (v46) yayına çıkıyor.
 - Test: `AUDIT/tests/20261211T165730Z.txt` → hata yok (günlük görev 8/8).
+
+## Tam denetim: çoklu anten, bölücüden Tune, yanmış telsiz mesajı, test paketi (sürüm 47)
+- Kapsam: oyun mantığı (görevler, RF yolu, hasar, bilgisayar, günlük görev), yayın hijyeni, canlı sayfa, test paketi. ShackVault değerleri kaynaklarıyla yeniden karşılaştırılmadı.
+- Serbest kurulumda ikinci ve üçüncü anten eklenebiliyordu ama hiçbir hesapta kullanılmıyordu: RF yolu yalnız ilk anten yuvasına bakıyordu, telsiz ikinci antene bağlıyken "antene bağlı değil" yazıyordu. Artık etkin telsizin ulaştığı anten sayılıyor. Telsiz duplexer/triplexer'ın ortak ANT soketindeyse görev 10–11'deki kurallarla birden çok antene yayın yapılıyor. Bölücü masada durup hatta değilken doğrudan bağlı antene yayın da çalışıyor.
+- Bilgisayardan Tune bölücü üzerinden her zaman "antene bağlı değil" diyordu; artık PTT ile aynı denetimlerden (soket bandı, güç sınırı, SWR) geçiyor.
+- Yanmış telsiz masadan çıkınca "yerine yenisi konabilir" mesajı hemen ardından gelen genel mesajla eziliyordu; düzeltildi. Yeni telsiz fabrika menüsüyle geliyor, eskisinin bölücü yayın işaretleri siliniyor.
+- Test bulguları: (1) test-all.sh derleme çalışmasa da "hata yok" diyebiliyordu; derleme artık ön koşul, python3 yoksa python kullanılıyor. (2) p6/tburn.js'in kazanma ölçütü ekran metnine bakıyordu ve kazanmayı hiç görmüyordu; ayrıca senaryosu v46'daki hatayı tetiklemiyordu. Ölçüt oyunun kendi `won` kaydına bağlandı, hatanın kendisi p6/tfree.js'te sınanıyor: v45 derlemesinde yanlış kazanma yakalanıyor, v47'de geçiyor. (3) Bölümler yan yana koşuyor (`JOBS`, varsayılan 3).
+- Yeni test p6/tfree.js (11 durum): yanmış telsizle kazanılmaz, sağlamla kazanılır, yenisi takılıp yayın yapınca kazanılır; ikinci anten, bölücüden yayın ve Tune, yanlış soket, iki antenli bölücü, boşta bölücü, kablosuz yayın. v46 derlemesinde ilk sekiz durumun yedisi kaldı.
+- Günlük görev: 2026-12-31'den başlayan 730 gün üretildi; her gün dört farklı arıza, 19 arıza türünün hepsi kullanılıyor. Çözülebilirlik tıklanarak yalnız paketteki sekiz günde sınanıyor.
+- Hijyen: GitHub bağlantıları github.com/TA3HX'e çevrildi; sunucu adresi ve yolu dosyalardan çıkarıldı, `deploy.sh` klasörü `QSO_DIR` ile alıyor.
+- Sınır: tuner ile bölücü aynı hatta birlikte hesaplanmıyor.
+- Test: `AUDIT/tests/20261231T001549Z.txt` → hata yok (günlük görev 8/8). Aynı kayıtta t7, t10 ve t11'in bazı adımlarında kablo takılmamış: makine yüklüyken tıklama kaçmış. Üçü tek başına yeniden koşuldu, bütün adımlar tamam (t11'in telefon bölümünün son satırı süre sınırına takıldı).
+- Açık: test-all.sh bu bölümlerde yalnız `errs` satırına bakıyor, görevin kazanılmadığını hata saymıyor.

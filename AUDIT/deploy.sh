@@ -1,10 +1,10 @@
 #!/bin/bash
 # Yayın: docs/index.html'i sunucuya kopyalar ve canlı sayfanın özetini yerel dosyayla karşılaştırır.
-# Kullanım: QSO_DEPLOY=kullanici@sunucu AUDIT/deploy.sh   (SSH anahtarıyla; parola sorulmaz)
+# Kullanım: QSO_DEPLOY=kullanici@sunucu QSO_DIR=/sunucudaki/klasor AUDIT/deploy.sh   (SSH anahtarıyla; parola sorulmaz)
 # Önce: AUDIT/test-all.sh "not" → "hata yok". Bu betik testleri çalıştırmaz, son test kaydının özetini denetler.
 set -euo pipefail
-R=$(cd "$(dirname "$0")/.." && pwd); F="$R/docs/index.html"; URL=https://qsoready.aprsagent.com/; DIR=/var/www/qsoready
-: "${QSO_DEPLOY:?QSO_DEPLOY=kullanici@sunucu verin}"
+R=$(cd "$(dirname "$0")/.." && pwd); F="$R/docs/index.html"; URL=https://qsoready.aprsagent.com/
+: "${QSO_DEPLOY:?QSO_DEPLOY=kullanici@sunucu verin}"; DIR=${QSO_DIR:?QSO_DIR=/sunucudaki/klasor verin}
 L=$(sha256sum "$F" | cut -d' ' -f1)
 T=$(ls -t "$R"/AUDIT/tests/*.txt | head -1)
 grep -q "$L" "$T" || { echo "DUR: son test kaydı ($T) bu docs/index.html'i sınamamış. Önce test-all.sh"; exit 1; }

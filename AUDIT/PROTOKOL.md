@@ -3,7 +3,7 @@
 Amaç: daha hızlı/ucuz bir modelle yapılan işin, sonra daha güçlü bir modelle satır satır denetlenebilmesi.
 
 ## Kayıt yerleri
-- Depo: github.com/TA3HRJ/qso-ready-game (dal `main`). İzlenenler `.gitignore`'da: `qsoready/`, `shackvault/`, `p4/`–`p6/`, `AUDIT/`, `docs/`, README/LICENSE/CONTRIBUTING (PNG'ler hariç). 2026-12-10 öncesi geçmiş saklanmadı.
+- Depo: github.com/TA3HX/qso-ready-game (dal `main`). İzlenenler `.gitignore`'da: `qsoready/`, `shackvault/`, `p4/`–`p6/`, `AUDIT/`, `docs/`, README/LICENSE/CONTRIBUTING (PNG'ler hariç). 2026-12-10 öncesi geçmiş saklanmadı.
 - `AUDIT/LOG.md`: her iş adımı için bir kayıt (şablon aşağıda). En yeni kayıt en altta.
 - `AUDIT/tests/<UTC-zaman>.txt`: `AUDIT/test-all.sh "not"` çıktısı; yayınlanan dosyanın sha256'sı dahil.
 - `AUDIT/TASARIM-NOTLARI.md`: kullanıcının tasarım geri bildirimi ve esneklik kuralları.
@@ -15,7 +15,7 @@ Amaç: daha hızlı/ucuz bir modelle yapılan işin, sonra daha güçlü bir mod
 3. Katalog (ShackVault) değişikliği kullanıcı onayı olmadan yapılmaz; onay LOG'a yazılır. Kaynak (doküman, sayfa no) her değere eklenir.
 4. `AUDIT/test-all.sh "ne değişti"` çalıştırılır; "hata yok" görülmeden yayın yapılmaz.
 5. `git add -A && git commit` — mesaj: kısa başlık + ne/neden + test dosyası adı. Yazar: TA3HX <136229226+TA3HRJ@users.noreply.github.com>.
-6. Yayın: `QSO_DEPLOY=kullanici@sunucu AUDIT/deploy.sh` (son test kaydı bu docs/index.html'i sınamış ve "hata yok" ile bitmiş olmalı; canlı sayfanın özeti karşılaştırılır). `git push` siteyi güncellemez. Sürüm numarası LOG'a yazılır.
+6. Yayın: `QSO_DEPLOY=kullanici@sunucu QSO_DIR=/sunucudaki/klasor AUDIT/deploy.sh` (son test kaydı bu docs/index.html'i sınamış ve "hata yok" ile bitmiş olmalı; canlı sayfanın özeti karşılaştırılır). `git push` siteyi güncellemez. Sürüm numarası LOG'a yazılır.
 7. LOG.md'ye kayıt eklenir ve commit edilir.
 
 ## LOG kaydı şablonu
@@ -36,5 +36,5 @@ Amaç: daha hızlı/ucuz bir modelle yapılan işin, sonra daha güçlü bir mod
 - Olgular ilgili programın/cihazın dokümantasyonundan bulunur; uydurma değer yok, bulunamayan "doğrulanmadı" diye işaretlenir.
 - Seçimler serbest; ipucu doğru parçayı söylemez, yalnız parça türünü işaret eder.
 - Defter'e parola, lisans anahtarı, API anahtarı yazılmaz; adresler sembolle (‹PC›, ‹ROUTER› …).
-- Yayınlanan dosya `docs/index.html` (build.py yazar, tam HTML belgesi, yazı tipleri gömülü, dış istek yok); adres https://qsoready.aprsagent.com (VPS, Apache `qsoready.conf`, `/var/www/qsoready`). Eski Claude artifact'ı (sürüm 34) ikincil kopyadır, silinmez.
-- Operatör adı her yerde TA3HX; GitHub adresleri TA3HRJ kalır. Yanıt dili Türkçe.
+- Yayınlanan dosya `docs/index.html` (build.py yazar, tam HTML belgesi, yazı tipleri gömülü, dış istek yok); adres https://qsoready.aprsagent.com (kendi sunucumuz). Eski Claude artifact'ı (sürüm 34) ikincil kopyadır, silinmez.
+- Operatör adı her yerde TA3HX; GitHub adresi github.com/TA3HX. Yanıt dili Türkçe.
