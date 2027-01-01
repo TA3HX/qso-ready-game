@@ -1,0 +1,14 @@
+// known-good solutions. i:part>slot  c:cable  p:end>socket  a:key  h:key held  q:html button/selector  s:select=value
+module.exports={
+m2:['i:ic705>r2','c:opc','p:opc.0>ic705.dc','p:opc.1>psu25.pos','p:opc.2>psu25.neg','a:pwr:ic705','a:tx:ic705','a:tx:ft891'],
+m3:['i:cpvu8>ant','c:feed','p:feed.0>cpvu8.feed','i:sw102hf>acc','c:jbp','p:jbp.0>ic705.ant','p:jbp.1>sw102hf.tx','p:feed.1>sw102hf.ant','h:pwr:sw102hf','a:tx:ic705'],
+m4:['i:pc>pc','c:umb','p:umb.0>ic705.usb','p:umb.1>pc.usb1','q:drv:0','q:tab:wsjt','s:rig=Icom IC-705','s:port=COM3','s:baud=9600','q:cat','s:ain=ic705','s:aout=ic705','q:ptt:RTS','s:pport=COM4','q:tab:menu','s:m:usb_send=USB (B) RTS','q:tab:wsjt','q:tune'],
+m7:['i:cpvu8>ant','i:mx62>acc','c:feed','p:feed.0>mx62.ant','p:feed.1>cpvu8.feed','c:jpp','p:jpp.0>v71a.ant','p:jpp.1>mx62.high','c:jpp2','p:jpp2.0>ic7300.ant','p:jpp2.1>mx62.low','a:tx:ic7300','a:tx:ic7300','a:tx:v71a','a:tx:v71a','b:70cm','a:tx:v71a'],
+m8:['i:router>acc','c:lan1','p:lan1.0>pc.lan','p:lan1.1>router.lan1','c:lan2','p:lan2.0>ic7610.lan','p:lan2.1>router.lan2','q:tab:net','s:net.hrd.rig=Icom IC-7610','s:net.hrd.ip=@ip','s:net.hrd.port=50001','q:net:nc:ic7610','q:net:hrd:on','s:net.srv.port=7805','q:net:srv:on','q:net:test'],
+m5:['q:tab:prg','s:hrd.port=@com','s:hrd.baud=19200','q:tab:wsjt','s:rig=Ham Radio Deluxe','q:tab:prg','q:hrd:on','q:tab:wsjt','q:cat','q:tab:prg','s:dm=hrd','q:dm:test','s:js=hrd','q:js:test','q:tab:wsjt','q:tune'],
+m6:['k:src:wsjtx:hrd','g:q:wsjtx','k:src:js8:gt','g:q:js8','k:src:dm:hrd','g:q:dm','g:q:sdrc','k:up:lotw:gt','k:up:qrz:gt','k:up:qrz:sdrc','g:u','g:q:wsjtx','g:q:js8','g:q:dm','g:q:sdrc','g:u'],
+m9:['i:wire>ant','i:atu>tun','c:feed','p:feed.0>wire.feed','p:feed.1>atu.ant','c:jpp','p:jpp.0>ic7300.ant','p:jpp.1>atu.trx','l:','a:atu:atu','w:','a:tx:ic7300'],
+m10:['i:cpvu8>ant','i:gp9>ant2','i:mx62>acc','c:jbp','p:jbp.0>ic705.ant','p:jbp.1>mx62.ant','c:feed','p:feed.0>cpvu8.feed','p:feed.1>mx62.low','c:feed2','p:feed2.0>gp9.feed','p:feed2.1>mx62.high','a:tx:ic705','a:tx:ic705','b:2m','a:tx:ic705','a:tx:ic705','b:70cm','a:tx:ic705'],
+m11:['i:btv>ant','i:v2m>ant2','i:v70>ant3','i:mx2000>acc','c:jbp','p:jbp.0>ic705.ant','p:jbp.1>mx2000.ant','c:feed','p:feed.0>btv.feed','p:feed.1>mx2000.low','c:feed2','p:feed2.0>v2m.feed','p:feed2.1>mx2000.mid','c:feed3','p:feed3.0>v70.feed','p:feed3.1>mx2000.high','a:tx:ic705','a:tx:ic705','b:2m','a:tx:ic705','a:tx:ic705','b:70cm','a:tx:ic705'],
+m12:['i:cpvu8>ant','i:cx>acc','c:jbp','p:jbp.0>ic705.ant','p:jbp.1>cx.p1','c:jpp2','p:jpp2.0>ic7300.ant','p:jpp2.1>cx.p2','c:feed','p:feed.0>cpvu8.feed','p:feed.1>cx.com','a:tx:ic705','a:tx:ic705','a:swsel','a:tx:ic7300'],
+m1:['i:psu25>pw','i:ft891>r1','p:cord>wall','c:ftdc','p:ftdc.0>ft891.dc','p:ftdc.1>psu25.pos','p:ftdc.2>psu25.neg','a:psuSw','h:pwr:ft891']};

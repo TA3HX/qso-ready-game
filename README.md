@@ -2,9 +2,11 @@
 
 **Play: https://qsoready.aprsagent.com** · Free and open source (MIT) · Türkçe / English
 
-> **Beta.** The game is still in development and has known issues. Please [report what you find](https://github.com/TA3HX/qso-ready-game/issues).
+**3D edition (Beta): https://qsoready.aprsagent.com/3d/**
+
+> The 2D game is the released version. The 3D edition has the same missions and rules, is still in development and has known issues. Please [report what you find](https://github.com/TA3HX/qso-ready-game/issues).
 >
-> **Beta sürüm.** Oyun henüz geliştiriliyor ve bilinen sorunları var. Gördüğünüz hataları [buradan bildirin](https://github.com/TA3HX/qso-ready-game/issues).
+> 2D oyun yayın sürümüdür. 3D sürüm (Beta) aynı görevleri ve kuralları kullanır; henüz geliştiriliyor ve bilinen sorunları var. Gördüğünüz hataları [buradan bildirin](https://github.com/TA3HX/qso-ready-game/issues).
 
 QSO Ready Game is a ham radio station-building game. Pick a radio, a power supply and an antenna, plug the cables into the right sockets, and get on the air: power budget, SWR, duplexers and coax switches, USB/CAT control, logging, network remote control and a daily "find the fault" puzzle. It is realistic but game-like, in the spirit of Lego Technic.
 
@@ -12,7 +14,7 @@ QSO Ready Game is a ham radio station-building game. Pick a radio, a power suppl
 
 ## Run it / Çalıştır
 
-The game is one static HTML file, no server needed.
+The game is one static HTML file (the 3D edition is a second one), no server needed.
 
 ```bash
 git clone https://github.com/TA3HX/qso-ready-game
@@ -28,11 +30,14 @@ python3 -m http.server -d docs 8000   # then open http://localhost:8000
 cd qsoready
 cat src/head.js src/tail.js > src/game.js
 python3 build.py ../shackvault/out
+python3 3d/build3d.py   # 3D edition: docs/3d/index.html
 ```
+
+`qsoready/3d/` holds the 3D edition: a WebGL2 scene without libraries, placed on top of the built 2D page. It shares the missions, rules and device data.
 
 ## Tests / Testler
 
-`AUDIT/test-all.sh` runs the whole regression suite (Playwright, Node) and writes a timestamped log to `AUDIT/tests/`. It fails loudly if a section crashes. `AUDIT/LOG.md` records every change and every known limit; `AUDIT/PROTOKOL.md` is the working protocol.
+`AUDIT/test-all.sh` runs the whole regression suite (Playwright, Node) and writes a timestamped log to `AUDIT/tests/`. It fails loudly if a section crashes. `AUDIT/test-3d.sh` plays the 12 missions in the 3D edition and checks that no cable passes through the desk or a device (needs Chrome and a GPU). `AUDIT/LOG.md` records every change and every known limit; `AUDIT/PROTOKOL.md` is the working protocol.
 
 ## Data: TA3HX ShackVault
 

@@ -36,5 +36,6 @@ Amaç: daha hızlı/ucuz bir modelle yapılan işin, sonra daha güçlü bir mod
 - Olgular ilgili programın/cihazın dokümantasyonundan bulunur; uydurma değer yok, bulunamayan "doğrulanmadı" diye işaretlenir.
 - Seçimler serbest; ipucu doğru parçayı söylemez, yalnız parça türünü işaret eder.
 - Defter'e parola, lisans anahtarı, API anahtarı yazılmaz; adresler sembolle (‹PC›, ‹ROUTER› …).
+- 3D sürüm: `docs/3d/index.html` (qsoready/3d/build3d.py yazar), kaydı `AUDIT/test-3d.sh`.
 - Yayınlanan dosya `docs/index.html` (build.py yazar, tam HTML belgesi, yazı tipleri gömülü, dış istek yok); adres https://qsoready.aprsagent.com (kendi sunucumuz). Eski Claude artifact'ı (sürüm 34) ikincil kopyadır, silinmez.
 - Operatör adı her yerde TA3HX; GitHub adresi github.com/TA3HX. Yanıt dili Türkçe.

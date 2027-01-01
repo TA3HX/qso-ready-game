@@ -358,3 +358,11 @@ Kurallar: AUDIT/PROTOKOL.md · Tasarım notları: AUDIT/TASARIM-NOTLARI.md
 - Oyun ve ShackVault (p1_22q.py): iki telsizin güç tuşu açarken de 1 sn basılı tutuluyor; kısa basış durumu değiştirmiyor, ipucu veriyor. IC-2730A'nın 1 saniyesi kılavuzda okundu. FTM-300DR için kılavuz alıntısı süre vermiyor, 1 sn oyunun kabulü (`verified:false`).
 - Test: p6/tval.js'e iki telsiz için kısa ve uzun basış, açma ve kapama eklendi.
 - Test: `AUDIT/tests/20261231T093714Z.txt` → hata yok (1–12. görevler tamam, günlük görev 8/8 çözüldü).
+
+## 2D beta sürümünden çıktı, 3D sürüm beta olarak yayında (sürüm 51)
+- 2D oyun: beta ibaresi kalktı; üstteki şerit 3D sürüme ve sorun bildirmeye bağlantı veriyor. Oyun kuralları ve cihaz değerleri değişmedi.
+- 3D sürüm (Beta): `qsoready/3d/` → `docs/3d/index.html`, adres https://qsoready.aprsagent.com/3d/. Kitaplıksız WebGL2 sahnesi, derlenmiş 2D sayfanın üzerine ekleniyor; görevler, kurallar, cihaz verisi ve tarayıcıdaki kayıt ortak.
+- Masa bütün kenarlarıyla katı: kablo parçaları ve çizilen eğri masaya ve cihazlara girmiyor. Aynı vidalı uca bağlanan iki kablo pabuçlu uçla, yan yana çiziliyor.
+- Yayın: `AUDIT/deploy.sh` iki sayfayı birlikte kopyalıyor; ikisi için de temiz test kaydı gerekiyor. Sunucu yalnız `/` ve `/3d/` sayfalarını veriyor.
+- Test: 2D `AUDIT/tests/20270101T083400Z.txt` → hata yok. 3D `AUDIT/test-3d.sh` (12 görev, telefon boyutunda 3 görev, sürükleyerek 1. görev, kablolu 64 kamera bakışı); `AUDIT/tests/20270101T091603Z-3d.txt` → hata yok. Önceki koşularda telefon boyutundaki 1. görev bazen takıldı: kamera tek karede yerine varınca ekrandaki tuşların yeri yenilenmiyordu (yalnız testin hızlı kamera ayarında görüldü); düzeltildi, `stuck.js` ile sınanıyor.
+- Bilinen sınır (3D): gerçek telefonda denenmedi; "Arızayı bul" ve "Serbest kurulum" baştan sona oynanmadı; aynı anda birkaç 3D sayfa açıkken tarayıcı sekmesi çökebildi, nedeni kesinleşmedi.

@@ -1,0 +1,61 @@
+# 20270101T091603Z  v51, 3D beta ilk yayın
+## sha256 docs/3d/index.html
+c32ad36076812078b26d8de8a82ed6fd327c7392c353f6cd64a93378606e9d0e */c/Claude Projects/qso-ready-game/docs/3d/index.html
+## run.js m1,m2
+   kamera beklendi 301 ms #scene [data-act="pwr:ft891"]
+m1 49 sn KAZANDI | İlk ışık! FT-891 açıldı, kaynak 2 A gösteriyor. QSO Ready panelinde Güç lambası yandı. Sır 
+m2 26 sn KAZANDI | İki telsiz, bir kaynak. FT-891 yayında 23 A, IC-705 3 A: toplam 26 A. Kaynak 25 A sürekli, 
+## run.js m3
+m3 55 sn KAZANDI | Anten hazır! IC-705 10 W veriyor, SW-102HF 14,074 MHz'de SWR 1,4 okuyor. SWR 1'e ne kadar  
+## run.js m4,m5
+m4 43 sn KAZANDI | Bağlantı kuruldu! WSJT-X IC-705 ile COM3 üzerinden 9600 bps konuşuyor, PTT RTS · COM4, ses 
+   kamera beklendi 1160 ms [data-pc="hrd:on"]
+m5 30 sn KAZANDI | Tek kapı! HRD Rig Control COM3 portunu açtı; WSJT-X, DM780 ve JS8Call IC-705 telsizine ona 
+## run.js m7
+m7 70 sn KAZANDI | Tek anten, iki telsiz! MX-62M: IC-7300 HF'yi, TM-V71A 2 m ve 70 cm'yi aynı antene verdi, b 
+## run.js m6,m8
+m6 15 sn KAZANDI | Yükleme: her servise tek program yüklüyor. 
+m8 30 sn KAZANDI | Ağdasın! Icom IC-7610 LAN kablosuyla router'a girdi, HRD onu 192.168.1.36:50001 üzerinden  
+## run.js m9
+m9 25 sn KAZANDI | Tune oldu! Generic Auto ATU (external, 100 W), End-fed wire 20 m (9:1 unun) telini 40m ban 
+## run.js m10
+m10 45 sn KAZANDI | IC-705 70cm bandında yayında: sinyal bölücüde HIGH soketinden GP-9 antenine gidiyor, SWR 1 
+## run.js m11
+   kamera beklendi 385 ms #scene [data-drag="end:jbp.0"]
+m11 56 sn KAZANDI | Oldu! IC-705 tek çıkıştan üç antene gitti: MX-2000 HF'yi 6BTV antenine, 2 m'yi V-2M anteni 
+## run.js m12
+m12 40 sn KAZANDI | Oldu! Tek anten, iki telsiz: IC-705 ve IC-7300 CX-210A ile aynı CP-VU8 antenini sırayla ku 
+## play.js
+sür item:psu25           | Güç kaynağı · 25 A yerine oturdu.
+sür item:ft891           | Yaesu FT-891 yerine oturdu.
+tık end:cord             | Şebeke fişi elinde: şimdi bir sokete dokun.
+tık sock:wall            | Şebeke fişi → Priz: oturdu.
+tık item:ftdc            | FT-891 DC kablosu kablo tepsisinde. Uçlarını soketlere sürükle.
+tık end:ftdc.0           | FT-891 fişi elinde: şimdi bir sokete dokun.
+tık sock:ft891.dc        | FT-891 fişi → FT-891 DC IN 13.8V: oturdu.
+tık end:ftdc.1           | + kırmızı elinde: şimdi bir sokete dokun.
+tık sock:psu25.pos       | + kırmızı → Güç kaynağı + terminal: oturdu.
+tık end:ftdc.2           | − siyah elinde: şimdi bir sokete dokun.
+tık sock:psu25.neg       | − siyah → Güç kaynağı − terminal: oturdu.
+tık psuSw                | Güç kaynağı açıldı: 13,8 V.
+bas pwr:ft891            | İlk ışık! FT-891 açıldı, kaynak 2 A gösteriyor. QSO Ready panelinde Güç lambası yandı. Sıradaki görevde masaya
+kazandı true
+hatalar [] 0.82
+## run.js m1 tel
+m1_tel 17 sn KAZANDI | İlk ışık! FT-891 açıldı, kaynak 2 A gösteriyor. QSO Ready panelinde Güç lambası yandı. Sır 
+## run.js m3 tel
+m3_tel 20 sn KAZANDI | Anten hazır! IC-705 10 W veriyor, SW-102HF 14,074 MHz'de SWR 1,4 okuyor. SWR 1'e ne kadar  
+## run.js m7 tel
+m7_tel 34 sn KAZANDI | Tek anten, iki telsiz! MX-62M: IC-7300 HF'yi, TM-V71A 2 m ve 70 cm'yi aynı antene verdi, b 
+## stuck.js
+15 deneme 0 takılma
+## sweep.js t a
+16 bakış, 0 tanesinde kablo bir şeyin içinde; en derin 0.0 mm  hata []
+## sweep.js t b
+16 bakış, 0 tanesinde kablo bir şeyin içinde; en derin 0.0 mm  hata []
+## sweep.js t c
+16 bakış, 0 tanesinde kablo bir şeyin içinde; en derin 0.0 mm  hata []
+## sweep.js t d
+16 bakış, 0 tanesinde kablo bir şeyin içinde; en derin 0.0 mm  hata []
+## sonuç
+hata yok
